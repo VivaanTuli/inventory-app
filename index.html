@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 id="company-name">My Company</h1>
+      <p class="subtitle">Inventory manager</p>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-settings" class="btn ghost" type="button">Settings</button>
+      <button id="btn-export" class="btn ghost" type="button">Export CSV</button>
+      <label class="btn ghost">Import CSV<input id="file-import" type="file" accept=".csv,text/csv" hidden></label>
+      <button id="btn-add" class="btn primary" type="button">+ Add item</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><span class="stat-label">Products</span><span id="stat-products" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Units in stock</span><span id="stat-units" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Stock value</span><span id="stat-value" class="stat-value">0</span></div>
+      <div class="stat warn"><span class="stat-label">Low stock</span><span id="stat-low" class="stat-value">0</span></div>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Search by name, SKU, category or location…" aria-label="Search">
+      <select id="filter-category" aria-label="Filter by category"></select>
+      <label class="check"><input id="filter-low" type="checkbox"> Low stock only</label>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="name"><button type="button">Item</button></th>
+            <th data-sort="sku"><button type="button">SKU</button></th>
+            <th data-sort="category"><button type="button">Category</button></th>
+            <th data-sort="location"><button type="button">Location</button></th>
+            <th data-sort="quantity" class="num"><button type="button">Qty</button></th>
+            <th data-sort="price" class="num"><button type="button">Unit price</button></th>
+            <th data-sort="value" class="num"><button type="button">Value</button></th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>No items match. Try clearing the search or add a new item.</p>
+    </section>
+
+    <section class="activity">
+      <h2>Recent activity</h2>
+      <ol id="log"></ol>
+    </section>
+  </main>
+
+  <!-- Add / edit item -->
+  <dialog id="item-dialog">
+    <form id="item-form">
+      <h2 id="dialog-title">Add item</h2>
+      <div class="grid">
+        <label>Name<input name="name" required maxlength="100"></label>
+        <label>SKU (unique code)<input name="sku" required maxlength="40"></label>
+        <label>Category<input name="category" list="category-list" maxlength="50"></label>
+        <label>Location<input name="location" maxlength="50" placeholder="e.g. Aisle 3"></label>
+        <label>Quantity<input name="quantity" type="number" min="0" step="1" required></label>
+        <label>Unit<input name="unit" maxlength="20" placeholder="pcs"></label>
+        <label>Unit price<input name="price" type="number" min="0" step="0.01" required></label>
+        <label>Reorder when at or below<input name="reorderLevel" type="number" min="0" step="1" required></label>
+      </div>
+      <datalist id="category-list"></datalist>
+      <p id="form-error" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog id="settings-dialog">
+    <form id="settings-form">
+      <h2>Settings</h2>
+      <div class="stack">
+        <label>Company name<input name="company" required maxlength="80"></label>
+        <label>Currency
+          <select name="currency">
+            <option value="USD">US Dollar ($)</option>
+            <option value="INR">Indian Rupee (₹)</option>
+            <option value="EUR">Euro (€)</option>
+            <option value="GBP">British Pound (£)</option>
+            <option value="CAD">Canadian Dollar (CA$)</option>
+            <option value="AUD">Australian Dollar (A$)</option>
+          </select>
+        </label>
+      </div>
+      <div class="danger-zone">
+        <button type="button" id="btn-reset" class="btn danger">Start fresh (delete all items)</button>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>Data is saved in this browser only. Use “Export CSV” to back it up or move it to another computer.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
